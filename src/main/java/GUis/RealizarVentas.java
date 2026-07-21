@@ -1,0 +1,526 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
+ */
+package GUis;
+import java.awt.Color;
+import java.awt.GridLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import javax.swing.JButton;
+import javax.swing.JOptionPane;
+import model.Butaca;
+import model.Cine;
+import model.Sala;
+import structures.NodoButaca;
+import structures.NodoPelicula;
+import model.Cliente;
+import structures.NodoCliente;
+/**
+ *
+ * @author EDWIN
+ */
+public class RealizarVentas extends javax.swing.JFrame {
+// VARIABLES GLOBALES
+    private Sala salaActual = null;
+    private Butaca asientoSeleccionado = null;
+    private Cliente clienteActual = null;
+
+    // ==========================================
+    // 1. CONSTRUCTOR
+    // ==========================================
+    public RealizarVentas() {
+        initComponents(); 
+        this.setLocationRelativeTo(null);
+        this.setTitle("Venta de Entradas");
+
+        // --- CONFIGURACIÓN VISUAL ---
+        txtPrecio.setText("15.00");
+        txtPrecio.setEditable(false);
+        txtNombre.setEditable(false);
+        txtSala.setEditable(false);
+        txtAsiento.setEditable(false);
+
+        // --- ¡ESTA LÍNEA ES VITAL PARA QUE APAREZCAN LOS BOTONES! ---
+        // Le dice al panel: "Ordénate en 4 filas y 5 columnas con espacio de 5px"
+        pnlButacas.setLayout(new GridLayout(4, 5, 5, 5)); 
+        // -----------------------------------------------------------
+
+        cargarPeliculas();
+        pnlButacas.setLayout(new java.awt.GridLayout(4, 5, 5, 5));
+        pnlButacas.updateUI();
+    }
+
+    // ==========================================
+    // 2. MÉTODOS LÓGICOS
+    // ==========================================
+
+    private void cargarPeliculas() {
+        cboPelicula.removeAllItems();
+        cboPelicula.addItem("Seleccione...");
+
+        NodoPelicula actual = Cine.getListaPelicula().getCabeza();
+        while (actual != null) {
+            cboPelicula.addItem(actual.getDato().getTitulo());
+            actual = actual.getSgte();
+        }
+    }
+
+    // ESTE MÉTODO BUSCA LA SALA Y LLAMA AL DIBUJO
+    private void buscarSalaYDidujar() {
+        String titulo = cboPelicula.getSelectedItem().toString();
+
+        if (titulo.equals("Seleccione...")) {
+            limpiarPanel();
+            return;
+        }
+
+        salaActual = null;
+        // Buscamos en las 3 salas
+        for (int i = 1; i <= 3; i++) {
+            Sala s = Cine.getListaSala().buscarSala(i);
+            if (s != null && s.getPeliculaTitulo().equals(titulo)) {
+                salaActual = s;
+                break;
+            }
+        }
+
+        if (salaActual != null) {
+            txtSala.setText("Sala " + salaActual.getNumero());
+            dibujarButacas(); // <--- DIBUJAR
+        } else {
+            limpiarPanel();
+            JOptionPane.showMessageDialog(this, "Esta película no está asignada a ninguna sala.");
+        }
+    }
+
+    private void limpiarPanel() {
+        pnlButacas.removeAll();
+        pnlButacas.revalidate();
+        pnlButacas.repaint();
+        txtSala.setText("");
+        txtAsiento.setText("");
+        salaActual = null;
+        asientoSeleccionado = null;
+    }
+
+    // --- AQUÍ SE CREAN LOS BOTONES (ROJOS Y VERDES) ---
+    private void dibujarButacas() {
+        pnlButacas.removeAll(); // Borrar lo anterior
+
+        // Protección: Si la sala no tiene lista de butacas, salimos
+        if (salaActual.getListaButacas() == null) return;
+
+        NodoButaca actual = salaActual.getListaButacas().getCabeza();
+
+        while (actual != null) {
+            Butaca b = actual.getInfo();
+
+            // 1. Crear botón
+            JButton btn = new JButton(b.getCodigo());
+
+            // 2. Colorear
+            if (b.estaLibre()) {
+                btn.setBackground(Color.GREEN);
+            } else {
+                btn.setBackground(Color.RED);
+                btn.setEnabled(false); // Deshabilitar ocupados
+            }
+
+            // 3. Variable final para el evento
+            final Butaca miButaca = b;
+
+            // 4. Acción al hacer clic
+            btn.addActionListener(new ActionListener() {
+                @Override
+                public void actionPerformed(ActionEvent e) {
+                    asientoSeleccionado = miButaca;
+                    txtAsiento.setText(miButaca.getCodigo());
+                }
+            });
+
+            // 5. Agregar al panel
+            pnlButacas.add(btn);
+
+            actual = actual.getSgte();
+        }
+
+        // Refrescar visualmente (OBLIGATORIO)
+        pnlButacas.revalidate();
+        pnlButacas.repaint();
+    }
+
+    /**
+     * This method is called from within the constructor to initialize the form.
+     * WARNING: Do NOT modify this code. The content of this method is always
+     * regenerated by the Form Editor.
+     */
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+
+        jLabel1 = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        txtDni = new javax.swing.JTextField();
+        jLabel3 = new javax.swing.JLabel();
+        jLabel4 = new javax.swing.JLabel();
+        btnBuscar = new javax.swing.JButton();
+        txtNombre = new javax.swing.JTextField();
+        jLabel6 = new javax.swing.JLabel();
+        jLabel7 = new javax.swing.JLabel();
+        jLabel8 = new javax.swing.JLabel();
+        cboPelicula = new javax.swing.JComboBox<>();
+        jLabel9 = new javax.swing.JLabel();
+        txtSala = new javax.swing.JTextField();
+        txtPrecio = new javax.swing.JTextField();
+        jLabel10 = new javax.swing.JLabel();
+        pnlButacas = new javax.swing.JPanel();
+        jLabel11 = new javax.swing.JLabel();
+        txtAsiento = new javax.swing.JTextField();
+        btnVender = new javax.swing.JButton();
+        btnVolver = new javax.swing.JButton();
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        jLabel1.setFont(new java.awt.Font("Segoe UI Semibold", 1, 18)); // NOI18N
+        jLabel1.setText("VENTA DE ENTRADAS - CINEPLANET");
+
+        jLabel2.setFont(new java.awt.Font("Segoe UI Semibold", 1, 14)); // NOI18N
+        jLabel2.setText("1. Datos del Cliente");
+
+        jLabel3.setFont(new java.awt.Font("Segoe UI Semibold", 1, 12)); // NOI18N
+        jLabel3.setText("DNI Cliente:");
+
+        jLabel4.setFont(new java.awt.Font("Segoe UI Semibold", 1, 12)); // NOI18N
+        jLabel4.setText("Nombre:");
+
+        btnBuscar.setFont(new java.awt.Font("Segoe UI Semibold", 1, 14)); // NOI18N
+        btnBuscar.setText("Buscar");
+        btnBuscar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnBuscarActionPerformed(evt);
+            }
+        });
+
+        jLabel6.setFont(new java.awt.Font("Segoe UI Semibold", 1, 14)); // NOI18N
+        jLabel6.setText("2. Seleccion de pelicula y sala");
+
+        jLabel7.setFont(new java.awt.Font("Segoe UI Semibold", 1, 12)); // NOI18N
+        jLabel7.setText("Pelicula:");
+
+        jLabel8.setFont(new java.awt.Font("Segoe UI Semibold", 1, 12)); // NOI18N
+        jLabel8.setText("Sala:");
+
+        cboPelicula.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cboPeliculaActionPerformed(evt);
+            }
+        });
+
+        jLabel9.setFont(new java.awt.Font("Segoe UI Semibold", 1, 12)); // NOI18N
+        jLabel9.setText("Precio:");
+
+        jLabel10.setFont(new java.awt.Font("Segoe UI Semibold", 1, 14)); // NOI18N
+        jLabel10.setText("3. Seleccion de butacas");
+
+        pnlButacas.setBackground(new java.awt.Color(204, 204, 204));
+        pnlButacas.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
+
+        javax.swing.GroupLayout pnlButacasLayout = new javax.swing.GroupLayout(pnlButacas);
+        pnlButacas.setLayout(pnlButacasLayout);
+        pnlButacasLayout.setHorizontalGroup(
+            pnlButacasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 302, Short.MAX_VALUE)
+        );
+        pnlButacasLayout.setVerticalGroup(
+            pnlButacasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 149, Short.MAX_VALUE)
+        );
+
+        jLabel11.setFont(new java.awt.Font("Segoe UI Semibold", 1, 12)); // NOI18N
+        jLabel11.setText("Asiento elegido:");
+
+        txtAsiento.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtAsientoActionPerformed(evt);
+            }
+        });
+
+        btnVender.setFont(new java.awt.Font("Segoe UI Semibold", 1, 14)); // NOI18N
+        btnVender.setText("REALIZAR VENTA");
+        btnVender.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnVenderActionPerformed(evt);
+            }
+        });
+
+        btnVolver.setFont(new java.awt.Font("Segoe UI Semibold", 1, 14)); // NOI18N
+        btnVolver.setText("VOLVER");
+        btnVolver.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnVolverActionPerformed(evt);
+            }
+        });
+
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
+        getContentPane().setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 201, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(jLabel11)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(txtAsiento, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(jLabel1)
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                .addComponent(txtSala, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(jLabel10, javax.swing.GroupLayout.PREFERRED_SIZE, 164, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                .addGroup(layout.createSequentialGroup()
+                                    .addComponent(btnVender)
+                                    .addGap(87, 87, 87)
+                                    .addComponent(btnVolver, javax.swing.GroupLayout.PREFERRED_SIZE, 136, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGroup(layout.createSequentialGroup()
+                                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                        .addComponent(jLabel2, javax.swing.GroupLayout.Alignment.LEADING)
+                                        .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
+                                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                                .addComponent(jLabel4, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                                .addComponent(jLabel3, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                            .addGap(27, 27, 27)
+                                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                                .addComponent(txtDni)
+                                                .addComponent(txtNombre)))
+                                        .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
+                                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                                .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 59, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                            .addGap(34, 34, 34)
+                                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                                .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                                                    .addGap(0, 0, Short.MAX_VALUE)
+                                                    .addComponent(jLabel9, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                                .addComponent(cboPelicula, 0, 156, Short.MAX_VALUE))))
+                                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                        .addGroup(layout.createSequentialGroup()
+                                            .addGap(49, 49, 49)
+                                            .addComponent(btnBuscar, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                        .addGroup(layout.createSequentialGroup()
+                                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                            .addComponent(txtPrecio, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)))))))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(67, 67, 67)
+                        .addComponent(pnlButacas, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(65, Short.MAX_VALUE))
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel3)
+                    .addComponent(txtDni, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnBuscar, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(46, 46, 46)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel4)
+                    .addComponent(txtNombre, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(cboPelicula, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel9, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtSala, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtPrecio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jLabel10, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(pnlButacas, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel11, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtAsiento, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnVender, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnVolver, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(23, Short.MAX_VALUE))
+        );
+
+        pack();
+    }// </editor-fold>//GEN-END:initComponents
+
+    private void btnBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarActionPerformed
+        String dni = txtDni.getText();
+        
+        NodoCliente actual = Cine.getListaCliente().getCabeza();
+        boolean encontrado = false;
+
+        while (actual != null) {
+            if (actual.getDato().getDni().equals(dni)) {
+                clienteActual = actual.getDato();
+                txtNombre.setText(clienteActual.getNombre());
+                encontrado = true;
+                break;
+            }
+            actual = actual.getSgte();
+        }
+
+        if (!encontrado) {
+            txtNombre.setText("");
+            clienteActual = null;
+            JOptionPane.showMessageDialog(this, "Cliente no encontrado.");
+        }
+    }//GEN-LAST:event_btnBuscarActionPerformed
+
+    private void txtAsientoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtAsientoActionPerformed
+        
+    }//GEN-LAST:event_txtAsientoActionPerformed
+
+    private void btnVenderActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVenderActionPerformed
+        try {
+            // --- PASO 1: VALIDACIONES ---
+            if (clienteActual == null) {
+                JOptionPane.showMessageDialog(this, "⚠️ Faltan datos: Busca un CLIENTE.");
+                return;
+            }
+            if (asientoSeleccionado == null) {
+                JOptionPane.showMessageDialog(this, "⚠️ Faltan datos: Selecciona un ASIENTO (Verde).");
+                return;
+            }
+            if (salaActual == null) {
+                JOptionPane.showMessageDialog(this, "⚠️ Faltan datos: Selecciona una PELÍCULA.");
+                return;
+            }
+
+            // --- PASO 2: CONFIRMACIÓN ---
+            int confirm = JOptionPane.showConfirmDialog(this, 
+                    "¿Cobrar S/ 15.00 a " + clienteActual.getNombre() + "?", 
+                    "Confirmar Venta", JOptionPane.YES_NO_OPTION);
+            
+            if (confirm == JOptionPane.YES_OPTION) {
+                
+                System.out.println("1. Iniciando proceso de venta..."); // MIRA LA CONSOLA (Abajo)
+
+                // A. OCUPAR ASIENTO
+                asientoSeleccionado.ocupar();
+                dibujarButacas(); 
+                System.out.println("2. Asiento ocupado correctamente.");
+
+                // B. PREPARAR DATOS (Asegurando que no sean nulos)
+                String vID = "V-" + System.currentTimeMillis();
+                String vDni = (clienteActual.getDni() != null) ? clienteActual.getDni() : "---";
+                String vNom = (clienteActual.getNombre() != null) ? clienteActual.getNombre() : "---";
+                String vPeli = cboPelicula.getSelectedItem().toString();
+                String vSala = txtSala.getText();
+                String vAsiento = asientoSeleccionado.getCodigo();
+                double vPrecio = 15.00;
+
+                // C. CREAR OBJETO VENTA
+                model.Venta nuevaVenta = new model.Venta(vID, vDni, vNom, vPeli, vSala, vAsiento, vPrecio);
+                System.out.println("3. Objeto Venta creado en memoria.");
+
+                // D. GUARDAR EN LISTA (Si esto falla, coméntalo para probar)
+                if (model.Cine.getListaVenta() != null) {
+                    model.Cine.getListaVenta().agregar(nuevaVenta);
+                    System.out.println("4. Guardado en lista.");
+                }
+
+                // E. ¡ABRIR LA BOLETA! (Aquí es donde suele fallar)
+                Boleta ventanaBoleta = new Boleta(nuevaVenta);
+                ventanaBoleta.setVisible(true); // <--- ¡ESTA LÍNEA ES LA CLAVE!
+                System.out.println("5. ¡Ventana Boleta Abierta!");
+
+                // F. LIMPIEZA
+                asientoSeleccionado = null;
+                txtAsiento.setText("");
+            }
+
+        } catch (Exception e) {
+            // SI ALGO FALLA, ESTO TE DIRÁ QUÉ FUE
+            e.printStackTrace(); // Imprime el error rojo abajo en NetBeans
+            JOptionPane.showMessageDialog(this, "ERROR CRÍTICO:\n" + e.getMessage() + "\n\nRevisa la consola abajo.");
+        }
+
+    }//GEN-LAST:event_btnVenderActionPerformed
+
+    private void cboPeliculaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cboPeliculaActionPerformed
+       buscarSalaYDidujar();
+    }//GEN-LAST:event_cboPeliculaActionPerformed
+
+    private void btnVolverActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVolverActionPerformed
+        this.dispose();
+    }//GEN-LAST:event_btnVolverActionPerformed
+
+    /**
+     * @param args the command line arguments
+     */
+    public static void main(String args[]) {
+        /* Set the Nimbus look and feel */
+        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
+        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
+         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
+         */
+        try {
+            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
+                if ("Nimbus".equals(info.getName())) {
+                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
+                    break;
+                }
+            }
+        } catch (ClassNotFoundException ex) {
+            java.util.logging.Logger.getLogger(RealizarVentas.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        } catch (InstantiationException ex) {
+            java.util.logging.Logger.getLogger(RealizarVentas.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        } catch (IllegalAccessException ex) {
+            java.util.logging.Logger.getLogger(RealizarVentas.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        } catch (javax.swing.UnsupportedLookAndFeelException ex) {
+            java.util.logging.Logger.getLogger(RealizarVentas.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        }
+        //</editor-fold>
+
+        /* Create and display the form */
+        java.awt.EventQueue.invokeLater(new Runnable() {
+            public void run() {
+                new RealizarVentas().setVisible(true);
+            }
+        });
+    }
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnBuscar;
+    private javax.swing.JButton btnVender;
+    private javax.swing.JButton btnVolver;
+    private javax.swing.JComboBox<String> cboPelicula;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel10;
+    private javax.swing.JLabel jLabel11;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel8;
+    private javax.swing.JLabel jLabel9;
+    private javax.swing.JPanel pnlButacas;
+    private javax.swing.JTextField txtAsiento;
+    private javax.swing.JTextField txtDni;
+    private javax.swing.JTextField txtNombre;
+    private javax.swing.JTextField txtPrecio;
+    private javax.swing.JTextField txtSala;
+    // End of variables declaration//GEN-END:variables
+}
